@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift Cards Store</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous" defer></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Roboto, Arial, sans-serif;
+            background: #f9fafb;
+            color: #111827;
+        }
+        
+        header {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #111827 !important;
+        }
+        
+        .navbar-brand i {
+            font-size: 24px;
+            color: #2563eb;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: #374151 !important;
+        }
+        
+        .nav-link:hover {
+            color: #111827 !important;
+        }
+        
+        .welcome-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+        
+        .logout-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        .logout-btn:hover {
+            background: #dc2626;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 80px 20px 60px;
+            background: linear-gradient(180deg, #f9fafb 0%, #e5e7eb 100%);
+        }
+        
+        .hero h1 {
+            font-size: clamp(26px, 5vw, 40px);
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+        
+        .hero p {
+            font-size: clamp(16px, 3.5vw, 18px);
+            color: #6b7280;
+            margin-bottom: 26px;
+        }
+        
+        .hero button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-weight: 600;
+            font-size: 16px;
+            border-radius: 10px;
+            transition: background 0.2s;
+            margin: 6px;
+        }
+        
+        .hero button:hover {
+            background: #1d4ed8;
+        }
+        
+        .announcement {
+            margin-top: 26px;
+            font-size: clamp(14px, 3.5vw, 16px);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #111827;
+            font-weight: 500;
+            animation: fadeBounce 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes fadeBounce {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(-6px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .cards-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+        }
+        
+        .gift-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            padding: 28px;
+            text-align: center;
+            transition: 0.2s;
+        }
+        
+        .gift-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gift-card img {
+            height: 60px;
+            margin-bottom: 18px;
+            max-width: 100%;
+        }
+        
+        .gift-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .gift-card p {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+        
+        .gift-card button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            max-width: 200px;
+        }
+        
+        .gift-card button:hover {
+            background: #1d4ed8;
+        }
+        
+        footer {
+            background: #111827;
+            color: #9ca3af;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 600px) {
+            .hero {
+                padding: 40px 16px 30px;
+            }
+            .hero button {
+                width: calc(100% - 12px);
+                max-width: 320px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#"><i class="fas fa-gift"></i> GiftCard Market</a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="nav-link" href="#cards">Buy Cards</a></li>
+                    </ul>
+
+                    <div class="welcome-box">
+                        <span id="welcomeMessage">Welcome, Guest</span>
+                        <button id="logoutBtn" class="logout-btn d-none">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Buy Apple, Amazon, PayPal, Binance, Steam & More Gift Cards, 50% Discount</h1>
+        <p>Get your favorite gift cards instantly at the best price. Simple, fast, and secure.</p>
+        <h4 id="balance">Balance: 0.00 USD</h4>
+
+        <button onclick="document.getElementById('cards').scrollIntoView({behavior:'smooth'});">Shop Now</button>
+        <button onclick="alert('Add balance using credit card — redirect to payment page.');">Add Balance Using Credit Card</button>
+        <button onclick="window.open('https://t.me/your_support', '_blank');">Contact Support</button>
+
+        <div class="announcement">
+            We are now selling limited cards. Purchase early at half price today to celebrate our 4 years anniversary!
+        </div>
+    </section>
+
+    <!-- Gift Cards Section -->
+    <section class="cards-section" id="cards">
+        <h2 class="text-center mb-4">Available Gift Cards</h2>
+
+        <div class="cards-grid">
+
+            <!-- Apple -->
+            <div class="gift-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="Apple">
+                <h3>Apple Gift Cards</h3>
+                <p>Redeem on the App Store, iTunes, and Apple Store.</p>
+                <button onclick="alert('Apple Gift Card page — coming soon')">Buy Apple Cards</button>
+            </div>
+
+            <!-- Amazon -->
+            <div class="gift-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon">
+                <h3>Amazon Gift Cards</h3>
+                <p>Shop millions of items on Amazon worldwide.</p>
+                <button onclick="alert('Amazon Gift Card page — coming soon')">Buy Amazon Cards</button>
+            </div>
+
+            <!-- PayPal -->
+            <div class="gift-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal">
+                <h3>PayPal Gift Cards</h3>
+                <p>Shop online, send money, or pay securely with PayPal gift cards.</p>
+                <button onclick="alert('PayPal Gift Card page — coming soon')">Buy PayPal Cards</button>
+            </div>
+
+            <!-- Binance -->
+            <div class="gift-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/1/12/Binance_logo.svg" alt="Binance">
+                <h3>Binance Gift Cards</h3>
+                <p>Send and receive crypto securely.</p>
+                <button onclick="alert('Binance Gift Card page — coming soon')">Buy Binance Cards</button>
+            </div>
+
+            <!-- Steam -->
+            <div class="gift-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Steam_icon_logo.svg" alt="Steam">
+                <h3>Steam Gift Cards</h3>
+                <p>Top up your Steam Wallet and enjoy PC games.</p>
+                <button onclick="alert('Steam Gift Card page — coming soon')">Buy Steam Cards</button>
+            </div>
+
+            <!-- Razer Gold -->
+            <div class="gift-card">
+                <img src="https://img.icons8.com/color/96/gold-bars.png" alt="Razer Gold">
+                <h3>Razer Gold Cards</h3>
+                <p>Pay for games and entertainment with Razer Gold credits.</p>
+                <button onclick="alert('Razer Gold Gift Card page — coming soon')">Buy Razer Gold Cards</button>
+            </div>
+
+            <!-- Walmart -->
+            <div class="gift-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/Walmart_logo.svg" alt="Walmart">
+                <h3>Walmart Gift Cards</h3>
+                <p>Shop at Walmart stores and online.</p>
+                <button onclick="alert('Walmart Gift Card page — coming soon')">Buy Walmart Cards</button>
+            </div>
+
+            <!-- Xbox Pass -->
+            <div class="gift-card">
+                <img src="https://img.icons8.com/color/96/xbox.png" alt="Xbox">
+                <h3>Xbox Pass Cards</h3>
+                <p>Enjoy unlimited access to hundreds of games.</p>
+                <button onclick="alert('Xbox Pass Gift Card page — coming soon')">Buy Xbox Pass Cards</button>
+            </div>
+
+            <!-- Target -->
+            <div class="gift-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Target_logo.svg" alt="Target">
+                <h3>Target Gift Cards</h3>
+                <p>Shop thousands of products at Target.</p>
+                <button onclick="alert('Target Gift Card page — coming soon')">Buy Target Gift Cards</button>
+            </div>
+
+            <!-- eBay -->
+            <div class="gift-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/EBay_logo.svg" alt="eBay">
+                <h3>eBay Gift Cards</h3>
+                <p>Shop on eBay for millions of items.</p>
+                <button onclick="alert('eBay Gift Card page — coming soon')">Buy eBay Gift Cards</button>
+            </div>
+
+            <!-- Visa -->
+            <div class="gift-card">
+                <img src="https://img.icons8.com/color/96/visa.png" alt="Visa">
+                <h3>Visa Gift Card</h3>
+                <p>Accepted almost everywhere Visa is used.</p>
+                <button onclick="alert('Visa Gift Card page — coming soon')">Buy Visa Gift Card</button>
+            </div>
+
+            <!-- Google Play -->
+            <div class="gift-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/Google_Play_Arrow_logo.svg" alt="Google Play">
+                <h3>Google Play Gift Card</h3>
+                <p>Apps, games, movies, books & subscriptions.</p>
+                <button onclick="alert('Google Play Gift Card page — coming soon')">Buy Google Play Gift Card</button>
+            </div>
+
+            <!-- Netflix -->
+            <div class="gift-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix">
+                <h3>Netflix Gift Card</h3>
+                <p>Pay for Netflix subscriptions easily.</p>
+                <button onclick="alert('Netflix Gift Card page — coming soon')">Buy Netflix Gift Card</button>
+            </div>
+
+            <!-- PlayStation Store -->
+            <div class="gift-card">
+                <img src="https://img.icons8.com/color/96/playstation.png" alt="PlayStation">
+                <h3>PlayStation Store Gift Card</h3>
+                <p>Games, add-ons, subscriptions & more.</p>
+                <button onclick="alert('PlayStation Gift Card page — coming soon')">Buy PlayStation Store Gift Card</button>
+            </div>
+
+            <!-- Nike -->
+            <div class="gift-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="Nike">
+                <h3>Nike Gift Card</h3>
+                <p>Shop sportswear, shoes & accessories.</p>
+                <button onclick="alert('Nike Gift Card page — coming soon')">Buy Nike Gift Card</button>
+            </div>
+
+            <!-- Sephora -->
+            <div class="gift-card">
+                <img src="https://img.icons8.com/color/96/makeup.png" alt="Sephora">
+                <h3>Sephora Gift Card</h3>
+                <p>Makeup, skincare & beauty products.</p>
+                <button onclick="alert('Sephora Gift Card page — coming soon')">Buy Sephora Gift Card</button>
+            </div>
+
+            <!-- Ulta Beauty -->
+            <div class="gift-card">
+                <img src="https://img.icons8.com/color/96/lipstick.png" alt="Ulta Beauty">
+                <h3>Ulta Beauty Gift Card</h3>
+                <p>Cosmetics, skincare & fragrances.</p>
+                <button onclick="alert('Ulta Beauty Gift Card page — coming soon')">Buy Ulta Beauty Gift Card</button>
+            </div>
+
+            <!-- Nordstrom -->
+            <div class="gift-card">
+                <img src="https://img.icons8.com/color/96/retailer.png" alt="Nordstrom">
+                <h3>Nordstrom Gift Card</h3>
+                <p>Luxury fashion, beauty & home products.</p>
+                <button onclick="alert('Nordstrom Gift Card page — coming soon')">Buy Nordstrom Gift Card</button>
+            </div>
+
+            <!-- Starbucks -->
+            <div class="gift-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Starbucks_Logo_2011.svg" alt="Starbucks">
+                <h3>Starbucks Gift Card</h3>
+                <p>Coffee, drinks and delicious snacks.</p>
+                <button onclick="alert('Starbucks Gift Card page — coming soon')">Buy Starbucks Gift Card</button>
+            </div>
+
+            <!-- UberEats -->
+            <div class="gift-card">
+                <img src="https://img.icons8.com/color/96/food-delivery.png" alt="Uber Eats">
+                <h3>Uber Eats Gift Card</h3>
+                <p>Order food from local restaurants.</p>
+                <button onclick="alert('Uber Eats Gift Card page — coming soon')">Buy Uber Eats Gift Card</button>
+            </div>
+
+            <!-- Airbnb -->
+            <div class="gift-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/69/Airbnb_Logo_B%C3%A9lo.svg" alt="Airbnb">
+                <h3>Airbnb Gift Card</h3>
+                <p>Book travel stays and experiences.</p>
+                <button onclick="alert('Airbnb Gift Card page — coming soon')">Buy Airbnb Gift Card</button>
+            </div>
+
+            <!-- Chipotle -->
+            <div class="gift-card">
+                <img src="https://img.icons8.com/color/96/burrito.png" alt="Chipotle">
+                <h3>Chipotle Gift Card</h3>
+                <p>Enjoy burritos, bowls & more.</p>
+                <button onclick="alert('Chipotle Gift Card page — coming soon')">Buy Chipotle Gift Card</button>
+            </div>
+
+            <!-- Texas Roadhouse -->
+            <div class="gift-card">
+                <img src="https://img.icons8.com/color/96/steak.png" alt="Texas Roadhouse">
+                <h3>Texas Roadhouse Gift Card</h3>
+                <p>Steaks, ribs & American meals.</p>
+                <button onclick="alert('Texas Roadhouse Gift Card page — coming soon')">Buy Texas Roadhouse Gift Card</button>
+            </div>
+
+            <!-- American Express -->
+            <div class="gift-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/3/30/American_Express_Logo.svg" alt="American Express">
+                <h3>American Express Gift Card</h3>
+                <p>Spend anywhere Amex is accepted.</p>
+                <button onclick="alert('American Express Gift Card page — coming soon')">Buy American Express Gift Card</button>
+            </div>
+
+            <!-- DoorDash -->
+            <div class="gift-card">
+                <img src="https://img.icons8.com/color/96/doordash.png" alt="DoorDash">
+                <h3>DoorDash Gift Card</h3>
+                <p>Order meals from your favorite restaurants.</p>
+                <button onclick="alert('DoorDash Gift Card page — coming soon')">Buy DoorDash Gift Card</button>
+            </div>
+
+            <!-- Mastercard -->
+            <div class="gift-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard">
+                <h3>Mastercard Prepaid Gift Card</h3>
+                <p>Spend online or in stores everywhere Mastercard is accepted.</p>
+                <button onclick="alert('Mastercard Gift Card page — coming soon')">Buy Mastercard Prepaid Gift Card</button>
+            </div>
+
+            <!-- Home Depot -->
+            <div class="gift-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/TheHomeDepot.svg" alt="Home Depot">
+                <h3>Home Depot Gift Card</h3>
+                <p>Tools, appliances & home improvement.</p>
+                <button onclick="alert('Home Depot Gift Card page — coming soon')">Buy Home Depot Gift Card</button>
+            </div>
+
+            <!-- Disney -->
+            <div class="gift-card">
+                <img src="https://img.icons8.com/color/96/disney.png" alt="Disney">
+                <h3>Disney Gift Card</h3>
+                <p>Disney stores, parks, movies & more.</p>
+                <button onclick="alert('Disney Gift Card page — coming soon')">Buy Disney Gift Card</button>
+            </div>
+
+            <!-- Groupon -->
+            <div class="gift-card">
+                <img src="https://img.icons8.com/color/96/tag-window.png" alt="Groupon">
+                <h3>Groupon Gift Card</h3>
+                <p>Deals on travel, services & entertainment.</p>
+                <button onclick="alert('Groupon Gift Card page — coming soon')">Buy Groupon Gift Card</button>
+            </div>
+
+            <!-- John Lewis -->
+            <div class="gift-card">
+                <img src="https://img.icons8.com/color/96/shop.png" alt="John Lewis">
+                <h3>John Lewis Gift Card</h3>
+                <p>Fashion, homeware & electronics.</p>
+                <button onclick="alert('John Lewis Gift Card page — coming soon')">Buy John Lewis Gift Card</button>
+            </div>
+
+            <!-- Hotel Gift Card -->
+            <div class="gift-card">
+                <img src="https://img.icons8.com/color/96/hotel-building.png" alt="Hotel">
+                <h3>Hotel Gift Card</h3>
+                <p>Redeem at partner hotels and resorts.</p>
+                <button onclick="alert('Hotel Gift Card page — coming soon')">Buy Hotel Gift Card</button>
+            </div>
+
+            <!-- iTunes -->
+            <div class="gift-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/ITunes_12_icon.svg" alt="iTunes">
+                <h3>iTunes Gift Card</h3>
+                <p>Music, movies, apps & subscriptions.</p>
+                <button onclick="alert('iTunes Gift Card page — coming soon')">Buy iTunes Gift Card</button>
+            </div>
+
+            <!-- Sainsbury -->
+            <div class="gift-card">
+                <img src="https://img.icons8.com/color/96/grocery-store.png" alt="Sainsbury">
+                <h3>Sainsbury Gift Card</h3>
+                <p>Groceries & home essentials.</p>
+                <button onclick="alert('Sainsbury Gift Card page — coming soon')">Buy Sainsbury Gift Card</button>
+            </div>
+
+            <!-- ASDA -->
+            <div class="gift-card">
+                <img src="https://img.icons8.com/color/96/shopping-cart.png" alt="ASDA">
+                <h3>ASDA Gift Card</h3>
+                <p>Shop groceries & daily essentials.</p>
+                <button onclick="alert('ASDA Gift Card page — coming soon')">Buy ASDA Gift Card</button>
+            </div>
+
+            <!-- Tesco -->
+            <div class="gift-card">
+                <img src="https://img.icons8.com/color/96/tesco.png" alt="Tesco">
+                <h3>Tesco Gift Card</h3>
+                <p>Food, electronics & more.</p>
+                <button onclick="alert('Tesco Gift Card page — coming soon')">Buy Tesco Gift Card</button>
+            </div>
+
+            <!-- Marks & Spencer -->
+            <div class="gift-card">
+                <img src="https://img.icons8.com/color/96/department-store.png" alt="M&S">
+                <h3>Marks & Spencer Gift Card</h3>
+                <p>Food, clothing & luxury home items.</p>
+                <button onclick="alert('Marks & Spencer Gift Card page — coming soon')">Buy Marks & Spencer Gift Card</button>
+            </div>
+
+            <!-- Love2Shop -->
+            <div class="gift-card">
+                <img src="https://img.icons8.com/color/96/gift.png" alt="Love2Shop">
+                <h3>Love2Shop Gift Card</h3>
+                <p>Spend in thousands of UK stores.</p>
+                <button onclick="alert('Love2Shop Gift Card page — coming soon')">Buy Love2Shop Gift Card</button>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2025 GiftCard Market. All rights reserved.
+    </footer>
+
+    <script>
+        var welcomeEl = document.getElementById("welcomeMessage");
+        var logoutBtn = document.getElementById("logoutBtn");
+
+        var savedName = localStorage.getItem("userName");
+        if (savedName) {
+            welcomeEl.textContent = "Welcome, " + savedName;
+            logoutBtn.classList.remove("d-none");
+        }
+
+        logoutBtn.addEventListener("click", function() {
+            localStorage.removeItem("userName");
+            welcomeEl.textContent = "Welcome, Guest";
+            logoutBtn.classList.add("d-none");
+            alert("You have logged out.");
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,414 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sainsbury's Gift Cards Store</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous" defer></script>
+
+    <style>
+         :root {
+            --bg: #f3f4f6;
+            --card-bg: #fff;
+            --muted: #6b7280;
+            --accent: #d62f24;
+            --radius: 14px;
+        }
+        
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background: linear-gradient(180deg, var(--bg) 0%, #eef2f6 100%);
+            color: #111827;
+            padding: 28px;
+            min-height: 100vh;
+        }
+        
+        .site-header {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto 28px;
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .brand .logo {
+            width: 44px;
+            height: 44px;
+            background: var(--accent);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 20px;
+        }
+        
+        .brand h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .search {
+            flex: 1;
+            max-width: 520px;
+        }
+        
+        .search input {
+            width: 100%;
+            border-radius: 999px;
+            padding: 10px 16px;
+            border: 1px solid #e6e9ee;
+            font-size: 0.95rem;
+        }
+        
+        .search input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(214, 47, 36, 0.15);
+        }
+        
+        .locale {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+        /* ── Heading ───────────────────────────── */
+        
+        .heading {
+            max-width: 1200px;
+            margin: 0 auto 24px;
+        }
+        
+        .heading h2 {
+            font-weight: 700;
+        }
+        
+        .heading h2 span {
+            color: var(--accent);
+        }
+        /* ── Cards grid ─────────────────────────── */
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .gift-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 18px;
+            box-shadow: 0 6px 18px rgba(16, 24, 40, 0.06);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .gift-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 36px rgba(16, 24, 40, 0.1);
+        }
+        
+        .card-media {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        .card-art {
+            flex: 0 0 96px;
+            height: 64px;
+            border-radius: 10px;
+            border: 1px solid #eef2f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fff;
+        }
+        
+        .card-art img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+        }
+        
+        .card-info h6 {
+            margin: 0 0 2px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .price {
+            font-size: 20px;
+            font-weight: 700;
+        }
+        
+        .subprice {
+            font-size: 13px;
+            color: var(--muted);
+        }
+        
+        .card-actions {
+            margin-top: auto;
+        }
+        
+        .btn-primary {
+            background: var(--accent);
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            padding: 10px 14px;
+            min-width: 110px;
+            transition: filter 0.2s;
+        }
+        
+        .btn-primary:hover {
+            filter: brightness(1.1);
+        }
+        
+        .btn-secondary {
+            border: 1px solid #e6e9ee;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 600;
+            background: #fff;
+        }
+        /* ── Modal ──────────────────────────────── */
+        
+        .modal-title {
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .modal-title a {
+            color: var(--accent);
+        }
+        
+        .alert-info {
+            background: #eef2ff;
+            border: 1px solid #c7d2fe;
+            color: #1e3a8a;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="brand">
+            <div class="logo"><i class="fas fa-gift"></i></div>
+            <h1>Sainsbury's Gift Cards</h1>
+        </div>
+        <div class="search">
+            <input type="search" placeholder="Search gift cards&hellip;" />
+        </div>
+        <div class="locale">English &middot; GBP</div>
+    </header>
+
+    <main>
+        <div class="heading">
+            <h2>Sainsbury's Gift Cards &mdash; <span>Pay Half the Value</span></h2>
+        </div>
+        <div class="cards-grid" id="cardsGrid"></div>
+    </main>
+
+    <!-- Hidden payment info (populated by Django backend) -->
+    <div id="paymentData" data-paypal="{{ payment_info.paypal_email|default:'payments@example.com' }}" data-etransfer="{{ payment_info.etransfer_email|default:'etransfer@example.com' }}" data-trc="{{ payment_info.trc20_address|default:'0xbcCbb9d29B1A2E2AF2a3c37f8ee1161Dd580796C' }}"></div>
+
+    <!-- ── Buy Modal ──────────────────────────── -->
+    <div class="modal fade" id="buyModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="buyForm">
+                    {% csrf_token %}
+                    <div class="modal-header">
+                        <h5 class="modal-title">
+                            Complete your purchase by making payment via PayPal, E-transfer or TRC20. For other options,
+                            <a href="{{ payment_info.support_link }}" target="_blank" rel="noopener">Contact Support</a>.
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="receiverEmail" class="form-label">Your Email (to receive the card)</label>
+                            <input type="email" id="receiverEmail" class="form-control" placeholder="you@example.com" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="paypalEmail" class="form-label">PayPal Email</label>
+                            <div class="input-group">
+                                <input type="email" id="paypalEmail" class="form-control" readonly />
+                                <button type="button" class="btn btn-outline-secondary" onclick="copyText('paypalEmail')">
+                  Copy
+                </button>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="etransferEmail" class="form-label">E-Transfer Email</label>
+                            <div class="input-group">
+                                <input type="email" id="etransferEmail" class="form-control" readonly />
+                                <button type="button" class="btn btn-outline-secondary" onclick="copyText('etransferEmail')">
+                  Copy
+                </button>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="cryptoAddress" class="form-label">TRC20 (USDT)</label>
+                            <div class="input-group">
+                                <input type="text" id="cryptoAddress" class="form-control" readonly />
+                                <button type="button" class="btn btn-outline-secondary" onclick="copyText('cryptoAddress')">
+                  Copy
+                </button>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info mb-0">
+                            You pay <strong id="payAmount"></strong> to receive
+                            <strong id="cardValue"></strong>.
+                        </div>
+
+                        <input type="hidden" id="selectedCard" />
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+              Cancel
+            </button>
+                        <button type="submit" class="btn btn-primary">
+              Confirm Purchase
+            </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            /* ── Payment data ─────────────────────── */
+            var paymentData = document.getElementById("paymentData");
+            var paypalEmail = paymentData.dataset.paypal;
+            var etransferEmail = paymentData.dataset.etransfer;
+            var trc20Address = paymentData.dataset.trc;
+
+            /* ── Generate 20 products ─────────────── */
+            var products = [];
+            for (var i = 0; i < 20; i++) {
+                var amount = 100 + i * 50;
+                products.push({
+                    amount: amount,
+                    price: amount / 2,
+                    label: "Sainsbury's Gift Card - \u00A3" + amount,
+                    image: "{% static 'core/core/sainsburrygiftcard.png' %}"
+                });
+            }
+
+            /* ── Format helpers ───────────────────── */
+            function formatGBP(n) {
+                return new Intl.NumberFormat("en-GB", {
+                    style: "currency",
+                    currency: "GBP"
+                }).format(n);
+            }
+
+            /* ── Render cards ─────────────────────── */
+            function renderCards() {
+                var grid = document.getElementById("cardsGrid");
+                var html = "";
+                for (var i = 0; i < products.length; i++) {
+                    var p = products[i];
+                    html +=
+                        '<article class="gift-card">' +
+                        '<div class="card-media">' +
+                        '<div class="card-art"><img src="' + p.image + '" alt="Sainsbury\'s gift card"></div>' +
+                        '<div class="card-info">' +
+                        '<h6>' + p.label + '</h6>' +
+                        '<div class="price">' + formatGBP(p.price) + '</div>' +
+                        '<div class="subprice">Face value: ' + formatGBP(p.amount) + '</div>' +
+                        '</div>' +
+                        '</div>' +
+                        '<div class="card-actions">' +
+                        '<button class="btn btn-primary w-100" onclick="openBuyModal(' + i + ')">Buy now</button>' +
+                        '</div>' +
+                        '</article>';
+                }
+                grid.innerHTML = html;
+            }
+
+            /* ── Modal helpers (global for onclick) ─ */
+            window.openBuyModal = function(index) {
+                var p = products[index];
+                document.getElementById("selectedCard").value = index;
+                document.getElementById("payAmount").textContent = formatGBP(p.price);
+                document.getElementById("cardValue").textContent = formatGBP(p.amount);
+                document.getElementById("paypalEmail").value = paypalEmail;
+                document.getElementById("etransferEmail").value = etransferEmail;
+                document.getElementById("cryptoAddress").value = trc20Address;
+
+                var modal = new bootstrap.Modal(document.getElementById("buyModal"));
+                modal.show();
+            };
+
+            window.copyText = function(id) {
+                var input = document.getElementById(id);
+                navigator.clipboard.writeText(input.value).then(function() {
+                    alert("Copied!");
+                }, function() {
+                    alert("Failed to copy. Please copy manually.");
+                });
+            };
+
+            /* ── Form submission ──────────────────── */
+            document.getElementById("buyForm").addEventListener("submit", function(e) {
+                e.preventDefault();
+
+                var index = document.getElementById("selectedCard").value;
+                var p = products[index];
+                var email = document.getElementById("receiverEmail").value;
+
+                alert(
+                    "\u26A0 PAYMENT REQUIRED\n\n" +
+                    "Card: " + p.label + "\n" +
+                    "Price: " + formatGBP(p.price) + "\n" +
+                    "Receiver Email: " + email + "\n\n" +
+                    "PayPal: " + paypalEmail + "\n" +
+                    "E-Transfer: " + etransferEmail + "\n" +
+                    "TRC20: " + trc20Address
+                );
+
+                bootstrap.Modal.getInstance(document.getElementById("buyModal")).hide();
+            });
+
+            /* ── Kick off ─────────────────────────── */
+            renderCards();
+        })();
+    </script>
+</body>
+
+</html>
